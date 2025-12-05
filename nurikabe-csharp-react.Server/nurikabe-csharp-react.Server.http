@@ -1,0 +1,6 @@
+@nurikabe_csharp_react.Server_HostAddress = http://localhost:5216
+
+GET {{nurikabe_csharp_react.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

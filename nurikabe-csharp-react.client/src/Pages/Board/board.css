@@ -1,0 +1,207 @@
+@charset "UTF-8";
+#boardWrapper {
+  --sqr_size:31px;
+  --col_count: 6;
+}
+#boardWrapper .btn {
+  margin: 0 0.25em;
+}
+#boardWrapper details ul, #boardWrapper .modal ul {
+  padding-left: 1em;
+}
+#boardWrapper details ul li::marker, #boardWrapper .modal ul li::marker {
+  content: "●  ";
+}
+#boardWrapper .square {
+  --count: "0";
+  font-size: var(--sqr_size);
+  border: 1px solid;
+  height: 1.7em;
+  width: 1.7em;
+  vertical-align: middle;
+  text-align: center;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  cursor: pointer;
+  position: relative;
+  color: black;
+}
+@media (prefers-color-scheme: dark) {
+  #boardWrapper .square {
+    color: white;
+  }
+}
+#boardWrapper .square.root_highlight::after {
+  content: var(--count);
+  position: absolute;
+  /* top: -1em; */
+  font-size: 0.6em;
+  top: -0.6em;
+  right: -0.6em;
+  background-color: chartreuse;
+  border-radius: 1em;
+  z-index: 1;
+  aspect-ratio: 1;
+  height: 1.5em;
+  border: 2px solid green;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@media (prefers-color-scheme: dark) {
+  #boardWrapper .square.root_highlight::after {
+    background-color: rgba(0, 114, 0, 0.917);
+  }
+}
+#boardWrapper .square:hover {
+  box-shadow: 0 0 0px 2px green;
+}
+#boardWrapper .square.wall {
+  background-color: black;
+}
+@media (prefers-color-scheme: dark) {
+  #boardWrapper .square.wall {
+    background-color: white;
+  }
+}
+#boardWrapper .square.wall_highlighted-left {
+  border-left: 2px solid deepskyblue;
+}
+#boardWrapper .square.wall_highlighted-top {
+  border-top: 2px solid deepskyblue;
+}
+#boardWrapper .square.wall_highlighted-right {
+  border-right: 2px solid deepskyblue;
+}
+#boardWrapper .square.wall_highlighted-bottom {
+  border-bottom: 2px solid deepskyblue;
+}
+#boardWrapper .square.wall_highlighted {
+  border: 2px solid deepskyblue;
+}
+#boardWrapper .square.island_highlighted {
+  background-color: rgba(108, 236, 108, 0.917);
+}
+@media (prefers-color-scheme: dark) {
+  #boardWrapper .square.island_highlighted {
+    background-color: rgba(0, 114, 0, 0.917);
+  }
+}
+#boardWrapper table#gameboard {
+  border: 5px solid gray;
+  border-collapse: collapse;
+  margin: 0.5em auto;
+  position: relative;
+  table-layout: fixed;
+  width: calc(var(--sqr_size) * var(--col_count) * 1.7);
+}
+#boardWrapper table#gameboard.zoomed {
+  margin: 0.5em 50px;
+}
+#boardWrapper #det_api,
+#boardWrapper #det_help {
+  border: 3px solid rgb(63, 146, 242);
+  border-radius: 0.5em;
+}
+#boardWrapper #det_api table td,
+#boardWrapper #det_help table td {
+  border-top: 1px solid lightgray;
+  border-bottom: 1px solid lightgray;
+  padding: 0.25em;
+}
+#boardWrapper #det_api > summary, #boardWrapper #det_api > div,
+#boardWrapper #det_help > summary,
+#boardWrapper #det_help > div {
+  padding: 0.25em;
+}
+#boardWrapper #det_api > summary:hover,
+#boardWrapper #det_help > summary:hover {
+  background-color: rgba(0, 0, 180, 0.05);
+}
+#boardWrapper .modal table td {
+  border-top: 1px solid lightgray;
+  border-bottom: 1px solid lightgray;
+  padding: 0.25em;
+}
+#boardWrapper #wrap_board {
+  position: relative;
+  overflow: auto;
+  min-height: calc(100vh - 210px);
+  touch-action: none; /* Prevent default touch behavior */
+  padding-bottom: 10em;
+}
+#boardWrapper #fullboardchange {
+  margin: auto;
+}
+#boardWrapper #gameboard.won {
+  opacity: 0.5;
+  pointer-events: none;
+}
+@media (prefers-color-scheme: dark) {
+  #boardWrapper {
+    /* CSS rules for dark mode */
+  }
+  #boardWrapper #api_difficulty {
+    color: white;
+    background-color: black;
+  }
+}
+#boardWrapper #tbl_moves {
+  border: 3px solid;
+}
+#boardWrapper #tbl_moves th {
+  padding: 0.25em;
+}
+#boardWrapper #tbl_moves td {
+  border: 1px solid;
+  padding: 0.25em;
+  text-align: center;
+}
+#boardWrapper .pill-filter {
+  border: 2px solid green;
+  padding: 0.125em;
+  display: inline-block;
+  margin-left: 0.25em;
+  border-radius: 0.25em;
+  font-size: 0.8em;
+}
+#boardWrapper #det_api #tbl_filter td {
+  padding: 0.5em 0;
+}
+#boardWrapper .wrap_option {
+  --option-color: gray;
+  display: inline-block;
+  border: 2px solid var(--option-color);
+  border-radius: 0.25em;
+  overflow: hidden;
+}
+#boardWrapper .wrap_option > label:has(input[type=radio]) {
+  padding: 0.25em 0.5em;
+  border-right: 2px solid var(--option-color);
+  cursor: pointer;
+}
+#boardWrapper .wrap_option > label:has(input[type=radio]):last-child {
+  border-right: none;
+}
+#boardWrapper .wrap_option input[type=radio] {
+  display: none;
+}
+#boardWrapper .wrap_option > label:has(input[type=radio]:checked) {
+  background-color: var(--option-color);
+  color: white;
+}
+#boardWrapper #wrap_gameactions {
+  position: sticky;
+  top: -1.5em;
+  background-color: var(--bs-body-bg);
+  padding: 0.5em;
+  z-index: 1;
+  border-bottom: 1px solid black;
+  margin-bottom: 1em;
+}
+@media (prefers-color-scheme: dark) {
+  #boardWrapper #wrap_gameactions {
+    border-bottom: 1px solid white;
+  }
+}/*# sourceMappingURL=board.css.map */

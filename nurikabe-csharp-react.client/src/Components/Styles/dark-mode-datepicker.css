@@ -1,0 +1,22 @@
+/* Styles for the date picker in dark mode */
+.dark-mode-datepicker {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
+}
+
+/* You might need to target specific elements within the date picker */
+.dark-mode-datepicker .react-datepicker__header {
+  background-color: #444;
+  border-bottom-color: #555;
+}
+
+.dark-mode-datepicker .react-datepicker__day {
+  color: #fff;
+}
+
+.dark-mode-datepicker .react-datepicker__day--selected {
+  background-color: #007bff; /* Example accent color */
+  color: #fff;
+}
+/* ... more specific styles for various elements like navigation arrows, month/year dropdowns, etc. */

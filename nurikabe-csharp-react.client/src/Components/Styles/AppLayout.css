@@ -1,0 +1,185 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base layout */
+.layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #2c3e50;
+  color: white;
+  padding: 20px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, width 0.3s ease;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  font-size: 20px;
+}
+
+/* Menu */
+.menu {
+  list-style: none;
+  padding-left: 0;
+}
+
+.menu li {
+  margin-bottom: 18px;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+/* Hide text when collapsed (desktop only) */
+.sidebar.collapsed .label {
+  display: none;
+}
+
+/* Center icons when collapsed */
+.sidebar.collapsed .menu a {
+  justify-content: center;
+}
+
+.sidebar.collapsed .logo {
+  justify-content: center;
+}
+
+/* Main content area */
+main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+header {
+  background: #34495e;
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+header button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Scrollable content */
+.content {
+  padding: 20px;
+  overflow: auto;
+}
+
+/* ------------------------------------------ */
+/* DESKTOP MODE (default) */
+/* ------------------------------------------ */
+.sidebar.collapsed {
+  width: 60px;
+}
+
+/* ------------------------------------------ */
+/* MOBILE MODE */
+/* ------------------------------------------ */
+@media (max-width: 768px) {
+  .layout {
+    position: relative;
+  }
+  /* Sidebar becomes off-canvas */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transform: translateX(-100%);
+    z-index: 200;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  /* Main content always full width */
+  main {
+    width: 100%;
+  }
+  /* Overlay for dim background when menu open */
+  #overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 150;
+  }
+  #overlay.visible {
+    display: block;
+  }
+}
+footer {
+  background: #333;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+#loader-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+#loader-overlay.show {
+  display: flex;
+}
+#loader-overlay > .loader-blanket {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: black;
+  opacity: 0.3;
+}
+#loader-overlay > .loader-spinner {
+  font-size: 5em;
+  z-index: 1;
+  color: black;
+  text-shadow: 0 0 5px white;
+}
+@media (prefers-color-scheme: dark) {
+  #loader-overlay > .loader-spinner {
+    color: white;
+    text-shadow: 0 0 5px black;
+  }
+}/*# sourceMappingURL=AppLayout.css.map */

@@ -1,0 +1,18 @@
+﻿[
+  {
+    "outputFile": "src/App.css",
+    "inputFile": "src/App.scss"
+  },
+  {
+    "outputFile": "src/Pages/Board/boards.css",
+    "inputFile": "src/Pages/Board/boards.scss"
+  },
+  {
+    "outputFile": "src/Pages/Board/board.css",
+    "inputFile": "src/Pages/Board/board.scss"
+  },
+  {
+    "outputFile": "src/Pages/Board/board.module.css",
+    "inputFile": "src/Pages/Board/board.module.scss"
+  }
+]
